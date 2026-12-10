@@ -25,10 +25,25 @@ uses 6'b110010 (-3.50).
 
 ## How to test
 
-Set x1 with switch in0 and x2 with in1. out0 shows the XOR result (segment A of the
-7-segment display). The full 14-bit zhc (Q3.10) is on out7..out1 (bits 13..7) and
-uio6..uio0 (bits 6..0).
+Set x1 with in0 and x2 with in1. The 7-segment display shows the XOR result as `0` or `1`.
+The network output zhc is also available on uio[7:0] as an 8-bit fraction: zhc = uio / 128
+(zhc[10:3]; saturates at 255).
+
+| x1 (in0) | x2 (in1) | Display | uio (zhc) |
+|----------|----------|---------|-----------|
+| 0 | 0 | `0` | 27 (0.211) |
+| 0 | 1 | `1` | 96 (0.750) |
+| 1 | 0 | `1` | 92 (0.719) |
+| 1 | 1 | `0` | 40 (0.313) |
+
+| Signal | Pins |
+|--------|------|
+| x1, x2 | in0, in1 |
+| 7-segment display | out0..out6 = segments a..g |
+| zhc (8-bit) | uio7..uio0 (outputs) |
+
+No clock is needed (purely combinational).
 
 ## External hardware
 
-None for the XOR result. A logic analyzer on the outputs shows the full zhc value.
+None. Uses the DIP switches and 7-segment display on the Tiny Tapeout demo board.
