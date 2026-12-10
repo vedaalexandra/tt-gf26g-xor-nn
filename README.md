@@ -9,6 +9,6 @@ Neural Network in Preparation for Integrated Circuits Design".
 - Design: [src/project.v](src/project.v) (top module `tt_um_vedaalexandra_xor_nn`)
 - Testbench: [test/test.py](test/test.py) (cocotb, all 4 input combinations)
 
-Inputs: x1 = in0, x2 = in1. Output: XOR on out0; full zhc (Q3.10) on out7..out1 + uio6..uio0.
+Inputs: x1 = in0, x2 = in1. Output: XOR result (0/1) on the 7-segment display; network output zhc (8-bit, /128) on uio[7:0].
 
 Run the test locally: `cd test && make`
