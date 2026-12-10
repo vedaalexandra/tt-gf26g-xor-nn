@@ -144,10 +144,16 @@ module tt_um_vedaalexandra_xor_nn (
   // Hard decision as in the paper: threshold 0.6 (Q3.10: 0.6 * 1024 = 614)
   wire xor_out = (zhc > 14'sd614);
 
-  // uo[0] = XOR decision, uo[7:1] = zhc[13:7]; uio[6:0] = zhc[6:0]
-  assign uo_out  = {zhc[13:7], xor_out};
-  assign uio_out = {1'b0, zhc[6:0]};
-  assign uio_oe  = 8'b01111111;
+  // 7-segment display shows "1" or "0" (segments {g,f,e,d,c,b,a}, active high)
+  wire [6:0] seg = xor_out ? 7'b0000110 : 7'b0111111;
 
-  wire _unused = &{ena, clk, rst_n, ui_in[7:2], uio_in, 1'b0};
+  // Raw network output for the RP2350 / logic analyzer: zhc as an 8-bit
+  // fraction (value = uio / 128, i.e. zhc[10:3]); saturates at 255 for zhc >= 1.0
+  wire [7:0] zhc_u8 = zhc[13] ? 8'd0 : (|zhc[12:11] ? 8'd255 : zhc[10:3]);
+
+  assign uo_out  = {1'b0, seg};
+  assign uio_out = zhc_u8;
+  assign uio_oe  = 8'b11111111;
+
+  wire _unused = &{ena, clk, rst_n, ui_in[7:2], uio_in, zhc[2:0], 1'b0};
 endmodule
