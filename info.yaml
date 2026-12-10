@@ -33,24 +33,24 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: "XOR_OUT"
-  uo[1]: "ZHC7"
-  uo[2]: "ZHC8"
-  uo[3]: "ZHC9"
-  uo[4]: "ZHC10"
-  uo[5]: "ZHC11"
-  uo[6]: "ZHC12"
-  uo[7]: "ZHC13"
+  uo[0]: "SEG_A"
+  uo[1]: "SEG_B"
+  uo[2]: "SEG_C"
+  uo[3]: "SEG_D"
+  uo[4]: "SEG_E"
+  uo[5]: "SEG_F"
+  uo[6]: "SEG_G"
+  uo[7]: ""
 
   # Bidirectional pins
-  uio[0]: "ZHC0"
-  uio[1]: "ZHC1"
-  uio[2]: "ZHC2"
-  uio[3]: "ZHC3"
-  uio[4]: "ZHC4"
-  uio[5]: "ZHC5"
-  uio[6]: "ZHC6"
-  uio[7]: ""
+  uio[0]: "ZHC_U8_0"
+  uio[1]: "ZHC_U8_1"
+  uio[2]: "ZHC_U8_2"
+  uio[3]: "ZHC_U8_3"
+  uio[4]: "ZHC_U8_4"
+  uio[5]: "ZHC_U8_5"
+  uio[6]: "ZHC_U8_6"
+  uio[7]: "ZHC_U8_7"
 
 # Do not change!
 yaml_version: 6
